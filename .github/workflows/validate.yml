@@ -1,0 +1,57 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  theme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: CSS braces balanced
+        shell: pwsh
+        run: |
+          $fail = $false
+          foreach ($f in @('chrome/userChrome.css', 'chrome/userContent.css')) {
+            $css = Get-Content $f -Raw
+            $open = ([regex]::Matches($css, '\{')).Count
+            $close = ([regex]::Matches($css, '\}')).Count
+            if ($open -ne $close) {
+              Write-Error "$f has $open '{' and $close '}'"
+              $fail = $true
+            } else {
+              "$f - $open rule blocks"
+            }
+          }
+          if ($fail) { exit 1 }
+
+      - name: No private or extension-specific content
+        shell: pwsh
+        run: |
+          $patterns = @(
+            'moz-extension://',
+            'C:\\Users\\',
+            '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+          )
+          $files = Get-ChildItem -Recurse -File -Include *.css, *.ps1, *.md |
+            Where-Object { $_.FullName -notmatch '[/\\]\.git[/\\]' }
+          $hits = @()
+          foreach ($f in $files) {
+            $text = Get-Content $f.FullName -Raw
+            foreach ($p in $patterns) {
+              if ($text -match $p) { $hits += "$($f.Name): matches '$p'" }
+            }
+          }
+          if ($hits) { $hits | ForEach-Object { Write-Error $_ }; exit 1 }
+          'clean'
+
+      - name: install.ps1 parses
+        shell: pwsh
+        run: |
+          $tokens = $null; $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path ./install.ps1), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors) { $errors | ForEach-Object { Write-Error $_ }; exit 1 }
+          'install.ps1 parses'

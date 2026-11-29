@@ -1,0 +1,5 @@
+chrome/backup-*/
+*.tmp
+*.user
+Thumbs.db
+.DS_Store

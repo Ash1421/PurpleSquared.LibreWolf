@@ -1,0 +1,134 @@
+#TabsToolbar {
+	display: none !important;
+}
+#sidebar-panel-header {
+	display: none !important;
+}
+#sidebar-box {
+	padding-inline-start: 0px !important;
+}
+
+* {
+	border-radius: 0px !important;
+}
+
+/* Dark purple chrome (matches the about: pages) */
+:root {
+	--lwt-accent-color: #0f0f0f !important;
+	--lwt-accent-color-inactive: #0f0f0f !important;
+	--lwt-text-color: #eae3f7 !important;
+	--toolbar-bgcolor: #0f0f0f !important;
+	--toolbar-color: #eae3f7 !important;
+
+	--toolbar-field-background-color: #1b1823 !important;
+	--toolbar-field-focus-background-color: #241f30 !important;
+	--toolbar-field-color: #eae3f7 !important;
+	--toolbar-field-focus-color: #eae3f7 !important;
+	--toolbar-field-border-color: #3a3350 !important;
+	--toolbar-field-focus-border-color: #a866ff !important;
+
+	--lwt-toolbar-field-background-color: #1b1823 !important;
+	--lwt-toolbar-field-focus: #241f30 !important;
+
+	--urlbar-box-bgcolor: #1b1823 !important;
+	--urlbar-box-focus-bgcolor: #241f30 !important;
+	--urlbar-box-hover-bgcolor: #241f30 !important;
+	--urlbar-box-text-color: #eae3f7 !important;
+
+	--tab-selected-bgcolor: #241f30 !important;
+	--tab-selected-textcolor: #eae3f7 !important;
+
+	--sidebar-background-color: #0f0f0f !important;
+	--sidebar-text-color: #eae3f7 !important;
+	--sidebar-border-color: #3a3350 !important;
+	--sidebar-background-color-hover: #241f30 !important;
+	--sidebar-background-color-selected: #241f30 !important;
+	--lwt-sidebar-background-color: #0f0f0f !important;
+	--lwt-sidebar-text-color: #eae3f7 !important;
+
+	/* Nova sidebar/chrome surfaces. Without these the toolbox color and the
+	   content-area separator fall back to the light system palette and leak
+	   through 1px borders / transparent splitters. */
+	--toolbox-background-color: #0f0f0f !important;
+	--toolbox-background-color-inactive: #0f0f0f !important;
+	--toolbox-text-color: #eae3f7 !important;
+	--toolbox-text-color-inactive: #eae3f7 !important;
+	--toolbar-background-color: #0f0f0f !important;
+	--tabpanel-background-color: #0f0f0f !important;
+	--chrome-content-separator-color: #3a3350 !important;
+	--sidebar-box-border-color: #3a3350 !important;
+	--sidebar-box-background: #0f0f0f !important;
+	--sidebar-divider-color: #3a3350 !important;
+}
+
+#navigator-toolbox,
+#titlebar,
+#nav-bar,
+#TabsToolbar,
+#PersonalToolbar,
+#toolbar-menubar,
+.browser-toolbar {
+	background-color: #0f0f0f !important;
+	color: #eae3f7 !important;
+	box-shadow: none !important;
+	border-top: none !important;
+}
+
+#navigator-toolbox {
+	border-bottom: 1px solid #3a3350 !important;
+}
+
+#urlbar-background,
+#searchbar {
+	background-color: #1b1823 !important;
+	border: 1px solid #3a3350 !important;
+}
+
+#urlbar[focused] #urlbar-background,
+#urlbar:focus-within #urlbar-background {
+	border-color: #a866ff !important;
+}
+
+/* Sidebar frame */
+#browser,
+#sidebar-container,
+sidebar-main,
+#sidebar-box,
+#sidebar,
+#sidebar-panel-header,
+#sidebar-header,
+#sidebar-splitter,
+#sidebar-launcher-splitter,
+#sidebar-launcher,
+#sidebar-box browser,
+.sidebar-browser-stack,
+.sidebar-browser-stack browser {
+	background-color: #0f0f0f !important;
+	color: #eae3f7 !important;
+	border-color: #3a3350 !important;
+}
+
+/* The Nova #sidebar-box paints a 1px separator along its top/start edge in
+   --chrome-content-separator-color. Drop it and let the splitter draw the
+   divider instead. */
+#sidebar-box {
+	border: none !important;
+}
+
+#sidebar {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+#sidebar-splitter {
+	background-color: #0f0f0f !important;
+	border: none !important;
+	border-inline-start: 1px solid #3a3350 !important;
+	width: 1px !important;
+	min-width: 1px !important;
+}
+
+#sidebar-launcher-splitter {
+	background-color: #0f0f0f !important;
+	border: none !important;
+}
